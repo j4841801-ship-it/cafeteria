@@ -1,0 +1,1659 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Rock & Coffee | Café & Rock 80s</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: white;
+      background: #080808;
+    }
+
+    /* =========================
+       FONDO PRINCIPAL
+    ========================== */
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.92),
+          rgba(0, 0, 0, 0.55),
+          rgba(0, 0, 0, 0.9)
+        ),
+        url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85");
+
+      background-size: cover;
+      background-position: center;
+
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+
+      background:
+        radial-gradient(
+          circle at 15% 20%,
+          rgba(255, 0, 60, 0.18),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 85% 75%,
+          rgba(120, 0, 255, 0.2),
+          transparent 35%
+        );
+
+      pointer-events: none;
+
+      z-index: -1;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================== */
+
+    .navbar {
+      background: rgba(0, 0, 0, 0.5) !important;
+
+      border-bottom: 2px solid #ff1744;
+
+      backdrop-filter: blur(12px);
+
+      box-shadow:
+        0 0 15px rgba(255, 23, 68, 0.5);
+    }
+
+    .navbar-brand {
+      font-family: "Bebas Neue", sans-serif;
+
+      font-size: 2rem;
+
+      letter-spacing: 3px;
+
+      color: white !important;
+
+      text-shadow:
+        0 0 5px white,
+        0 0 10px #ff1744,
+        0 0 25px #ff1744;
+    }
+
+    .nav-link {
+      color: white !important;
+
+      font-size: 0.8rem;
+
+      font-weight: 700;
+
+      letter-spacing: 1px;
+
+      text-transform: uppercase;
+
+      margin-left: 12px;
+
+      cursor: pointer;
+
+      transition: 0.3s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ff1744 !important;
+
+      text-shadow:
+        0 0 5px #ff1744,
+        0 0 15px #ff1744;
+    }
+
+    /* =========================
+       MAIN
+    ========================== */
+
+    main {
+      position: relative;
+
+      height: 100vh;
+
+      overflow: hidden;
+    }
+
+    /* =========================
+       PÁGINAS
+    ========================== */
+
+    .page {
+      position: absolute;
+
+      inset: 0;
+
+      overflow-y: auto;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      padding: 100px 25px 40px;
+
+      opacity: 0;
+
+      visibility: hidden;
+
+      transform: scale(1.04);
+
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        visibility 0.7s;
+
+      pointer-events: none;
+    }
+
+    .page.active {
+      opacity: 1;
+
+      visibility: visible;
+
+      transform: scale(1);
+
+      pointer-events: auto;
+    }
+
+    /* =========================
+       CONTENIDO
+    ========================== */
+
+    .content {
+      width: min(1100px, 95%);
+
+      margin: auto;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero {
+      display: grid;
+
+      grid-template-columns: 1.1fr 0.9fr;
+
+      gap: 50px;
+
+      align-items: center;
+    }
+
+    .hero-text {
+      padding: 20px;
+    }
+
+    .small-title {
+      color: #ff1744;
+
+      font-size: 0.8rem;
+
+      font-weight: 800;
+
+      letter-spacing: 5px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 15px;
+
+      text-shadow:
+        0 0 10px #ff1744;
+    }
+
+    h1 {
+      font-family: "Bebas Neue", sans-serif;
+
+      font-size: clamp(5rem, 11vw, 9rem);
+
+      line-height: 0.85;
+
+      letter-spacing: 5px;
+
+      margin: 0 0 25px;
+
+      text-transform: uppercase;
+
+      text-shadow:
+        0 0 5px white,
+        0 0 10px #ff1744,
+        0 0 25px #ff1744,
+        0 0 50px #ff1744;
+    }
+
+    .hero-text p {
+      max-width: 600px;
+
+      font-size: 1.1rem;
+
+      line-height: 1.8;
+
+      color: #ddd;
+    }
+
+    /* =========================
+       IMAGEN HERO
+    ========================== */
+
+    .hero-image {
+      position: relative;
+
+      overflow: hidden;
+
+      border-radius: 20px;
+
+      border: 2px solid #ff1744;
+
+      box-shadow:
+        0 0 15px #ff1744,
+        0 0 40px rgba(255, 23, 68, 0.5);
+
+      transform: rotate(2deg);
+
+      transition: 0.4s;
+    }
+
+    .hero-image:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .hero-image img {
+      display: block;
+
+      width: 100%;
+
+      height: 480px;
+
+      object-fit: cover;
+
+      filter:
+        saturate(1.25)
+        contrast(1.1);
+    }
+
+    .image-label {
+      position: absolute;
+
+      bottom: 20px;
+
+      left: 20px;
+
+      background: #ff1744;
+
+      padding: 10px 18px;
+
+      font-weight: 800;
+
+      font-size: 0.75rem;
+
+      letter-spacing: 2px;
+
+      box-shadow:
+        0 0 15px #ff1744;
+    }
+
+    /* =========================
+       BOTONES
+    ========================== */
+
+    .rock-btn {
+      background: #ff1744;
+
+      color: white;
+
+      border: 2px solid white;
+
+      border-radius: 5px;
+
+      padding: 13px 30px;
+
+      font-weight: 800;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+
+      box-shadow:
+        0 0 10px #ff1744,
+        0 0 25px rgba(255, 23, 68, 0.5);
+
+      transition: 0.3s;
+    }
+
+    .rock-btn:hover {
+      background: #7b1fa2;
+
+      color: white;
+
+      border-color: white;
+
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 0 10px #7b1fa2,
+        0 0 30px #7b1fa2;
+    }
+
+    /* =========================
+       TITULOS
+    ========================== */
+
+    .section-title {
+      text-align: center;
+
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-family: "Bebas Neue", sans-serif;
+
+      font-size: 4.5rem;
+
+      letter-spacing: 4px;
+
+      margin: 0;
+
+      text-shadow:
+        0 0 5px white,
+        0 0 15px #ff1744,
+        0 0 30px #ff1744;
+    }
+
+    .section-title p {
+      color: #aaa;
+
+      margin-top: 5px;
+    }
+
+    /* =========================
+       TARJETAS MENÚ
+    ========================== */
+
+    .menu-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 22px;
+    }
+
+    .menu-card {
+      overflow: hidden;
+
+      background: rgba(10, 10, 10, 0.9);
+
+      border: 1px solid rgba(255, 23, 68, 0.5);
+
+      border-radius: 15px;
+
+      transition: 0.35s;
+
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+
+      border-color: #ff1744;
+
+      box-shadow:
+        0 0 15px rgba(255, 23, 68, 0.7),
+        0 15px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    .menu-card img {
+      width: 100%;
+
+      height: 190px;
+
+      object-fit: cover;
+
+      transition: 0.5s;
+    }
+
+    .menu-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .menu-info {
+      padding: 20px;
+    }
+
+    .menu-info h3 {
+      font-family: "Bebas Neue", sans-serif;
+
+      font-size: 1.8rem;
+
+      letter-spacing: 2px;
+
+      margin-bottom: 8px;
+    }
+
+    .menu-info p {
+      color: #aaa;
+
+      font-size: 0.9rem;
+
+      line-height: 1.6;
+
+      margin-bottom: 12px;
+    }
+
+    .price {
+      color: #ff1744;
+
+      font-size: 1.2rem;
+
+      font-weight: 800;
+
+      text-shadow:
+        0 0 8px #ff1744;
+    }
+
+    /* =========================
+       NOSOTROS
+    ========================== */
+
+    .about-grid {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 40px;
+
+      align-items: center;
+    }
+
+    .about-image {
+      overflow: hidden;
+
+      border-radius: 15px;
+
+      border: 2px solid #7b1fa2;
+
+      box-shadow:
+        0 0 20px rgba(123, 31, 162, 0.7);
+    }
+
+    .about-image img {
+      width: 100%;
+
+      height: 430px;
+
+      object-fit: cover;
+
+      display: block;
+    }
+
+    .about-text {
+      background: rgba(0, 0, 0, 0.8);
+
+      padding: 35px;
+
+      border-left: 4px solid #ff1744;
+
+      border-radius: 10px;
+    }
+
+    .about-text h2 {
+      font-family: "Bebas Neue", sans-serif;
+
+      font-size: 4rem;
+
+      letter-spacing: 3px;
+
+      text-shadow:
+        0 0 15px #ff1744;
+    }
+
+    .about-text p {
+      color: #ccc;
+
+      line-height: 1.8;
+    }
+
+    /* =========================
+       GALERÍA
+    ========================== */
+
+    .gallery {
+      display: grid;
+
+      grid-template-columns:
+        2fr 1fr 1fr;
+
+      grid-template-rows:
+        200px 200px;
+
+      gap: 15px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+
+      border-radius: 12px;
+
+      border: 1px solid rgba(255, 23, 68, 0.6);
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+
+      filter: saturate(1.5);
+    }
+
+    /* =========================
+       EVENTOS
+    ========================== */
+
+    .event-box {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      align-items: center;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255, 23, 68, 0.15),
+          rgba(123, 31, 162, 0.2)
+        );
+
+      border: 1px solid #ff1744;
+
+      border-radius: 18px;
+
+      overflow: hidden;
+
+      box-shadow:
+        0 0 25px rgba(255, 23, 68, 0.3);
+    }
+
+    .event-image img {
+      width: 100%;
+
+      height: 350px;
+
+      object-fit: cover;
+
+      display: block;
+    }
+
+    .event-text {
+      padding: 35px;
+    }
+
+    .event-text h2 {
+      font-family: "Bebas Neue", sans-serif;
+
+      font-size: 4rem;
+
+      letter-spacing: 3px;
+
+      text-shadow:
+        0 0 10px #ff1744;
+    }
+
+    .event-date {
+      display: inline-block;
+
+      background: #ff1744;
+
+      padding: 8px 15px;
+
+      margin-bottom: 15px;
+
+      font-weight: 800;
+
+      letter-spacing: 2px;
+    }
+
+    /* =========================
+       CONTACTO
+    ========================== */
+
+    .contact-box {
+      max-width: 850px;
+
+      margin: auto;
+
+      padding: 50px;
+
+      text-align: center;
+
+      background: rgba(0, 0, 0, 0.85);
+
+      border: 2px solid #ff1744;
+
+      border-radius: 20px;
+
+      box-shadow:
+        0 0 25px rgba(255, 23, 68, 0.5);
+    }
+
+    .contact-icon {
+      font-size: 3rem;
+
+      margin-bottom: 15px;
+    }
+
+    .contact-info {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 20px;
+
+      margin: 30px 0;
+    }
+
+    .contact-item {
+      padding: 20px;
+
+      border: 1px solid rgba(255, 23, 68, 0.4);
+
+      border-radius: 10px;
+
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .contact-item strong {
+      display: block;
+
+      color: #ff1744;
+
+      margin-bottom: 8px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 900px) {
+
+      .hero,
+      .about-grid,
+      .event-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image img {
+        height: 300px;
+      }
+
+      .menu-grid {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+
+      .gallery {
+        grid-template-columns:
+          1fr 1fr;
+
+        grid-template-rows:
+          180px 180px 180px;
+      }
+
+      .gallery-item:first-child {
+        grid-row: span 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .page {
+        align-items: flex-start;
+
+        padding:
+          100px 15px 30px;
+      }
+
+      .hero-text {
+        padding: 10px;
+      }
+
+      h1 {
+        font-size: 4.5rem;
+      }
+
+      .section-title h2 {
+        font-size: 3.5rem;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-info {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+
+        grid-template-rows:
+          repeat(5, 180px);
+      }
+
+      .event-image img {
+        height: 250px;
+      }
+
+      .about-image img {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+    <div class="container">
+
+      <a class="navbar-brand">
+        🎸 ROCK & COFFEE
+      </a>
+
+      <button
+        class="navbar-toggler"
+        data-bs-toggle="collapse"
+        data-bs-target="#menu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div
+        class="collapse navbar-collapse"
+        id="menu"
+      >
+
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a
+              class="nav-link active"
+              data-page="0"
+            >
+              Inicio
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-page="1"
+            >
+              Nosotros
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-page="2"
+            >
+              Menú
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-page="3"
+            >
+              Galería
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-page="4"
+            >
+              Eventos
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-page="5"
+            >
+              Contacto
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <main>
+
+    <!-- =========================
+         INICIO
+    ========================== -->
+
+    <section class="page active">
+
+      <div class="content">
+
+        <div class="hero">
+
+          <div class="hero-text">
+
+            <div class="small-title">
+              Café · Música · Actitud
+            </div>
+
+            <h1>
+              ROCK<br />
+              & COFFEE
+            </h1>
+
+            <p>
+              El lugar donde el aroma del café
+              se mezcla con la energía del rock
+              de los inolvidables años 80.
+            </p>
+
+            <button
+              class="btn rock-btn mt-3"
+              onclick="show(2)"
+            >
+              ☕ VER MENÚ
+            </button>
+
+          </div>
+
+
+          <div class="hero-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85"
+              alt="Cafetería"
+            />
+
+            <div class="image-label">
+              EST. 1985
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         NOSOTROS
+    ========================== -->
+
+    <section class="page">
+
+      <div class="content">
+
+        <div class="section-title">
+
+          <p class="small-title">
+            Nuestra historia
+          </p>
+
+          <h2>
+            MÁS QUE CAFÉ
+          </h2>
+
+        </div>
+
+
+        <div class="about-grid">
+
+          <div class="about-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1461988091159-192b6df7054f?auto=format&fit=crop&w=1000&q=85"
+              alt="Café y ambiente"
+            />
+
+          </div>
+
+
+          <div class="about-text">
+
+            <h2>
+              NACIMOS PARA ROCKEAR
+            </h2>
+
+            <p>
+              Rock & Coffee es una cafetería
+              inspirada en la cultura rock de
+              los años 80.
+            </p>
+
+            <p>
+              Queremos que cada visita sea
+              una experiencia: café recién
+              preparado, buena comida, discos
+              de vinilo y la mejor música.
+            </p>
+
+            <p>
+              🎸 Guitarras · 💿 Vinilos ·
+              ☕ Café · 🔥 Actitud
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         MENU
+    ========================== -->
+
+    <section class="page">
+
+      <div class="content">
+
+        <div class="section-title">
+
+          <p class="small-title">
+            Para rockear con energía
+          </p>
+
+          <h2>
+            NUESTRO MENÚ
+          </h2>
+
+        </div>
+
+
+        <div class="menu-grid">
+
+          <div class="menu-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85"
+              alt="Espresso"
+            />
+
+            <div class="menu-info">
+
+              <h3>
+                ESPRESSO
+              </h3>
+
+              <p>
+                Café intenso y aromático.
+                Pequeño pero poderoso.
+              </p>
+
+              <span class="price">
+                $2.00
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="menu-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=85"
+              alt="Cappuccino"
+            />
+
+            <div class="menu-info">
+
+              <h3>
+                CAPPUCCINO
+              </h3>
+
+              <p>
+                Espresso, leche cremosa
+                y espuma.
+              </p>
+
+              <span class="price">
+                $3.00
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="menu-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=85"
+              alt="Cheesecake"
+            />
+
+            <div class="menu-info">
+
+              <h3>
+                CHEESECAKE
+              </h3>
+
+              <p>
+                Cremoso, dulce y perfecto
+                con café.
+              </p>
+
+              <span class="price">
+                $3.50
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="menu-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=85"
+              alt="Sandwich"
+            />
+
+            <div class="menu-info">
+
+              <h3>
+                ROCK SANDWICH
+              </h3>
+
+              <p>
+                El clásico de la casa
+                para matar el hambre.
+              </p>
+
+              <span class="price">
+                $4.50
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="menu-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85"
+              alt="Frappé"
+            />
+
+            <div class="menu-info">
+
+              <h3>
+                FRAPPÉ 80s
+              </h3>
+
+              <p>
+                Cremoso, frío y lleno
+                de sabor.
+              </p>
+
+              <span class="price">
+                $3.75
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="menu-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85"
+              alt="Café especial"
+            />
+
+            <div class="menu-info">
+
+              <h3>
+                ROCK SPECIAL
+              </h3>
+
+              <p>
+                Café especial de la casa
+                para verdaderos rockeros.
+              </p>
+
+              <span class="price">
+                $5.50
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         GALERÍA
+    ========================== -->
+
+    <section class="page">
+
+      <div class="content">
+
+        <div class="section-title">
+
+          <p class="small-title">
+            Vive la experiencia
+          </p>
+
+          <h2>
+            GALERÍA
+          </h2>
+
+        </div>
+
+
+        <div class="gallery">
+
+          <div class="gallery-item">
+
+            <img
+              src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85"
+              alt="Cafetería"
+            />
+
+          </div>
+
+
+          <div class="gallery-item">
+
+            <img
+              src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85"
+              alt="Café"
+            />
+
+          </div>
+
+
+          <div class="gallery-item">
+
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85"
+              alt="Cafetería"
+            />
+
+          </div>
+
+
+          <div class="gallery-item">
+
+            <img
+              src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=85"
+              alt="Música en vivo"
+            />
+
+          </div>
+
+
+          <div class="gallery-item">
+
+            <img
+              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=85"
+              alt="Concierto"
+            />
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         EVENTOS
+    ========================== -->
+
+    <section class="page">
+
+      <div class="content">
+
+        <div class="section-title">
+
+          <p class="small-title">
+            Próximamente
+          </p>
+
+          <h2>
+            NOCHE DE ROCK
+          </h2>
+
+        </div>
+
+
+        <div class="event-box">
+
+          <div class="event-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=85"
+              alt="Música en vivo"
+            />
+
+          </div>
+
+
+          <div class="event-text">
+
+            <span class="event-date">
+              SÁBADO · 8:00 PM
+            </span>
+
+            <h2>
+              ROCK<br />
+              EN VIVO
+            </h2>
+
+            <p>
+              Una noche llena de café,
+              luces, guitarras y clásicos
+              del rock.
+            </p>
+
+            <p>
+              🎸 Música en vivo<br />
+              ☕ Café especial<br />
+              💿 Vinilos<br />
+              🔥 Ambiente 80s
+            </p>
+
+            <button
+              class="btn rock-btn"
+            >
+              RESERVAR MESA
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACTO
+    ========================== -->
+
+    <section class="page">
+
+      <div class="content">
+
+        <div class="contact-box">
+
+          <div class="contact-icon">
+            🎸
+          </div>
+
+          <div class="small-title">
+            Ven a rockear con nosotros
+          </div>
+
+          <h1>
+            CONTACTO
+          </h1>
+
+
+          <div class="contact-info">
+
+            <div class="contact-item">
+
+              <strong>
+                📍 UBICACIÓN
+              </strong>
+
+              San Salvador
+
+            </div>
+
+
+            <div class="contact-item">
+
+              <strong>
+                📞 TELÉFONO
+              </strong>
+
+              +503 0000-0000
+
+            </div>
+
+
+            <div class="contact-item">
+
+              <strong>
+                ✉️ EMAIL
+              </strong>
+
+              rockandcoffee@gmail.com
+
+            </div>
+
+          </div>
+
+
+          <p>
+            ¿Quieres reservar una mesa,
+            celebrar un evento o simplemente
+            escuchar buen rock?
+          </p>
+
+
+          <button class="btn rock-btn">
+            ESCRÍBENOS
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+
+  <script>
+
+    const pages =
+      [...document.querySelectorAll(".page")];
+
+    const links =
+      [...document.querySelectorAll(".nav-link")];
+
+    let current = 0;
+
+    let busy = false;
+
+    let touchStart = 0;
+
+
+    function show(index) {
+
+      if (
+        index < 0 ||
+        index >= pages.length
+      ) {
+        return;
+      }
+
+      if (index === current) {
+        return;
+      }
+
+      if (busy) {
+        return;
+      }
+
+      busy = true;
+
+
+      pages[current]
+        .classList
+        .remove("active");
+
+      links[current]
+        .classList
+        .remove("active");
+
+
+      current = index;
+
+
+      pages[current]
+        .classList
+        .add("active");
+
+      links[current]
+        .classList
+        .add("active");
+
+
+      const menu =
+        document.getElementById("menu");
+
+
+      if (
+        menu.classList.contains("show")
+      ) {
+
+        const collapse =
+          bootstrap.Collapse
+            .getInstance(menu);
+
+        if (collapse) {
+          collapse.hide();
+        }
+
+      }
+
+
+      setTimeout(() => {
+
+        busy = false;
+
+      }, 700);
+
+    }
+
+
+    function next() {
+
+      if (
+        current <
+        pages.length - 1
+      ) {
+
+        show(current + 1);
+
+      }
+
+    }
+
+
+    function prev() {
+
+      if (current > 0) {
+
+        show(current - 1);
+
+      }
+
+    }
+
+
+    /* RUEDA */
+
+    window.addEventListener(
+      "wheel",
+      (e) => {
+
+        if (busy) {
+          return;
+        }
+
+        if (e.deltaY > 40) {
+          next();
+        }
+
+        if (e.deltaY < -40) {
+          prev();
+        }
+
+      },
+      {
+        passive: true
+      }
+    );
+
+
+    /* TECLADO */
+
+    window.addEventListener(
+      "keydown",
+      (e) => {
+
+        if (e.key === "ArrowDown") {
+          next();
+        }
+
+        if (e.key === "ArrowUp") {
+          prev();
+        }
+
+      }
+    );
+
+
+    /* TOUCH */
+
+    window.addEventListener(
+      "touchstart",
+      (e) => {
+
+        touchStart =
+          e.touches[0].clientY;
+
+      }
+    );
+
+
+    window.addEventListener(
+      "touchend",
+      (e) => {
+
+        const end =
+          e.changedTouches[0].clientY;
+
+        const diff =
+          touchStart - end;
+
+
+        if (
+          Math.abs(diff) < 50
+        ) {
+          return;
+        }
+
+
+        if (diff > 0) {
+
+          next();
+
+        } else {
+
+          prev();
+
+        }
+
+      }
+    );
+
+
+    /* LINKS */
+
+    links.forEach(
+      (link, i) => {
+
+        link.onclick = () => {
+          show(i);
+        };
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
