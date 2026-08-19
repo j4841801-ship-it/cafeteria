@@ -1,1659 +1,2067 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <title>Rock & Coffee | Café & Rock 80s</title>
-
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
 
-    html,
-    body {
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-    }
+    <meta charset="UTF-8">
 
-    body {
-      font-family: "Montserrat", sans-serif;
-      color: white;
-      background: #080808;
-    }
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    /* =========================
-       FONDO PRINCIPAL
-    ========================== */
+    <title>Café del Rock</title>
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
 
-      background:
-        linear-gradient(
-          90deg,
-          rgba(0, 0, 0, 0.92),
-          rgba(0, 0, 0, 0.55),
-          rgba(0, 0, 0, 0.9)
-        ),
-        url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85");
 
-      background-size: cover;
-      background-position: center;
 
-      z-index: -2;
-    }
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
-      background:
-        radial-gradient(
-          circle at 15% 20%,
-          rgba(255, 0, 60, 0.18),
-          transparent 30%
-        ),
-        radial-gradient(
-          circle at 85% 75%,
-          rgba(120, 0, 255, 0.2),
-          transparent 35%
-        );
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-      pointer-events: none;
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
 
-      z-index: -1;
-    }
 
-    /* =========================
-       NAVBAR
-    ========================== */
 
-    .navbar {
-      background: rgba(0, 0, 0, 0.5) !important;
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-      border-bottom: 2px solid #ff1744;
 
-      backdrop-filter: blur(12px);
+    <style>
+        :root {
 
-      box-shadow:
-        0 0 15px rgba(255, 23, 68, 0.5);
-    }
+            --negro: #100e0d;
 
-    .navbar-brand {
-      font-family: "Bebas Neue", sans-serif;
+            --negro2: #1c1715;
 
-      font-size: 2rem;
+            --cafe: #3a2119;
 
-      letter-spacing: 3px;
+            --cafe-claro: #70432f;
 
-      color: white !important;
+            --rojo: #8f202b;
 
-      text-shadow:
-        0 0 5px white,
-        0 0 10px #ff1744,
-        0 0 25px #ff1744;
-    }
+            --rojo-claro: #b83240;
 
-    .nav-link {
-      color: white !important;
+            --dorado: #c89b52;
 
-      font-size: 0.8rem;
+            --crema: #f3e4c8;
 
-      font-weight: 700;
+            --blanco: #fffaf0;
+        }
 
-      letter-spacing: 1px;
 
-      text-transform: uppercase;
+        /* ==================================================
+           GENERAL
+        ================================================== */
 
-      margin-left: 12px;
+        html {
 
-      cursor: pointer;
+            scroll-behavior: smooth;
 
-      transition: 0.3s;
-    }
+            scroll-padding-top: 90px;
+        }
 
-    .nav-link:hover,
-    .nav-link.active {
-      color: #ff1744 !important;
 
-      text-shadow:
-        0 0 5px #ff1744,
-        0 0 15px #ff1744;
-    }
+        body {
 
-    /* =========================
-       MAIN
-    ========================== */
+            margin: 0;
 
-    main {
-      position: relative;
+            font-family: 'Poppins', sans-serif;
 
-      height: 100vh;
+            background: var(--negro);
 
-      overflow: hidden;
-    }
+            color: var(--crema);
 
-    /* =========================
-       PÁGINAS
-    ========================== */
+            overflow-x: hidden;
+        }
 
-    .page {
-      position: absolute;
 
-      inset: 0;
+        /* ==================================================
+           NAVBAR
+        ================================================== */
 
-      overflow-y: auto;
+        .navbar {
 
-      display: flex;
+            min-height: 80px;
 
-      justify-content: center;
+            background:
+                rgba(15, 12, 11, 0.96) !important;
 
-      align-items: center;
+            border-bottom:
+                1px solid var(--dorado);
 
-      padding: 100px 25px 40px;
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, .45);
 
-      opacity: 0;
+            z-index: 9999;
+        }
 
-      visibility: hidden;
 
-      transform: scale(1.04);
+        /* ==================================================
+           LOGO
+        ================================================== */
 
-      transition:
-        opacity 0.7s ease,
-        transform 0.7s ease,
-        visibility 0.7s;
+        .logo {
 
-      pointer-events: none;
-    }
+            display: flex;
 
-    .page.active {
-      opacity: 1;
+            align-items: center;
 
-      visibility: visible;
+            gap: 10px;
 
-      transform: scale(1);
+            text-decoration: none;
 
-      pointer-events: auto;
-    }
+            color: white;
+        }
 
-    /* =========================
-       CONTENIDO
-    ========================== */
 
-    .content {
-      width: min(1100px, 95%);
+        .logo svg {
 
-      margin: auto;
-    }
+            width: 65px;
 
-    /* =========================
-       HERO
-    ========================== */
+            height: 65px;
 
-    .hero {
-      display: grid;
+            flex-shrink: 0;
 
-      grid-template-columns: 1.1fr 0.9fr;
+            filter:
+                drop-shadow(0 4px 5px rgba(0, 0, 0, .7));
+        }
 
-      gap: 50px;
 
-      align-items: center;
-    }
+        .logo-text {
 
-    .hero-text {
-      padding: 20px;
-    }
+            display: flex;
 
-    .small-title {
-      color: #ff1744;
+            flex-direction: column;
 
-      font-size: 0.8rem;
+            line-height: 1;
+        }
 
-      font-weight: 800;
 
-      letter-spacing: 5px;
+        .logo-text strong {
 
-      text-transform: uppercase;
+            font-family:
+                'Oswald',
+                sans-serif;
 
-      margin-bottom: 15px;
+            font-size: 25px;
 
-      text-shadow:
-        0 0 10px #ff1744;
-    }
+            text-transform: uppercase;
 
-    h1 {
-      font-family: "Bebas Neue", sans-serif;
+            letter-spacing: 1px;
 
-      font-size: clamp(5rem, 11vw, 9rem);
+            color: var(--crema);
+        }
 
-      line-height: 0.85;
 
-      letter-spacing: 5px;
+        .logo-text span {
 
-      margin: 0 0 25px;
+            font-family:
+                'Poppins',
+                sans-serif;
 
-      text-transform: uppercase;
+            font-size: 8px;
 
-      text-shadow:
-        0 0 5px white,
-        0 0 10px #ff1744,
-        0 0 25px #ff1744,
-        0 0 50px #ff1744;
-    }
+            color: var(--dorado);
 
-    .hero-text p {
-      max-width: 600px;
+            letter-spacing: 3px;
 
-      font-size: 1.1rem;
+            margin-top: 5px;
+        }
 
-      line-height: 1.8;
 
-      color: #ddd;
-    }
+        /* ==================================================
+           NAV LINKS
+        ================================================== */
 
-    /* =========================
-       IMAGEN HERO
-    ========================== */
+        .nav-link {
 
-    .hero-image {
-      position: relative;
+            color: var(--crema) !important;
 
-      overflow: hidden;
+            padding:
+                9px 14px !important;
 
-      border-radius: 20px;
+            margin:
+                2px;
 
-      border: 2px solid #ff1744;
+            border-radius: 20px;
 
-      box-shadow:
-        0 0 15px #ff1744,
-        0 0 40px rgba(255, 23, 68, 0.5);
+            transition: .3s;
+        }
 
-      transform: rotate(2deg);
 
-      transition: 0.4s;
-    }
+        .nav-link:hover {
 
-    .hero-image:hover {
-      transform: rotate(0deg) scale(1.03);
-    }
+            color: var(--dorado) !important;
 
-    .hero-image img {
-      display: block;
+            background:
+                rgba(143, 32, 43, .35);
+        }
 
-      width: 100%;
 
-      height: 480px;
+        .nav-link.active {
 
-      object-fit: cover;
+            color: white !important;
 
-      filter:
-        saturate(1.25)
-        contrast(1.1);
-    }
+            background:
+                var(--rojo);
 
-    .image-label {
-      position: absolute;
+            border-bottom:
+                2px solid var(--dorado);
+        }
 
-      bottom: 20px;
 
-      left: 20px;
+        /* ==================================================
+           BOTÓN
+        ================================================== */
 
-      background: #ff1744;
+        .btn-rock {
 
-      padding: 10px 18px;
+            background:
+                var(--rojo);
 
-      font-weight: 800;
+            color: white;
 
-      font-size: 0.75rem;
+            border:
+                1px solid var(--dorado);
 
-      letter-spacing: 2px;
+            border-radius: 30px;
 
-      box-shadow:
-        0 0 15px #ff1744;
-    }
+            padding:
+                11px 22px;
 
-    /* =========================
-       BOTONES
-    ========================== */
+            transition: .3s;
 
-    .rock-btn {
-      background: #ff1744;
+            font-weight: 500;
+        }
 
-      color: white;
 
-      border: 2px solid white;
+        .btn-rock:hover {
 
-      border-radius: 5px;
+            background:
+                var(--rojo-claro);
 
-      padding: 13px 30px;
+            color: white;
 
-      font-weight: 800;
+            transform:
+                translateY(-2px);
+        }
 
-      letter-spacing: 2px;
 
-      text-transform: uppercase;
+        /* ==================================================
+           SECCIONES
+        ================================================== */
 
-      box-shadow:
-        0 0 10px #ff1744,
-        0 0 25px rgba(255, 23, 68, 0.5);
+        section {
 
-      transition: 0.3s;
-    }
+            min-height: 100vh;
 
-    .rock-btn:hover {
-      background: #7b1fa2;
+            padding:
+                120px 20px 70px;
 
-      color: white;
+            position: relative;
 
-      border-color: white;
+            display: flex;
 
-      transform: translateY(-3px);
+            align-items: center;
+        }
 
-      box-shadow:
-        0 0 10px #7b1fa2,
-        0 0 30px #7b1fa2;
-    }
 
-    /* =========================
-       TITULOS
-    ========================== */
+        .container-rock {
 
-    .section-title {
-      text-align: center;
+            width: 100%;
 
-      margin-bottom: 35px;
-    }
+            max-width: 1150px;
 
-    .section-title h2 {
-      font-family: "Bebas Neue", sans-serif;
+            margin: auto;
+        }
 
-      font-size: 4.5rem;
 
-      letter-spacing: 4px;
+        /* ==================================================
+           FONDOS
+        ================================================== */
 
-      margin: 0;
+        #inicio {
 
-      text-shadow:
-        0 0 5px white,
-        0 0 15px #ff1744,
-        0 0 30px #ff1744;
-    }
+            background:
 
-    .section-title p {
-      color: #aaa;
+                linear-gradient(rgba(10, 8, 7, .60),
+                    rgba(35, 10, 14, .82)),
 
-      margin-top: 5px;
-    }
+                url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=80");
 
-    /* =========================
-       TARJETAS MENÚ
-    ========================== */
+            background-size: cover;
 
-    .menu-grid {
-      display: grid;
+            background-position: center;
 
-      grid-template-columns:
-        repeat(3, 1fr);
+            background-attachment: fixed;
 
-      gap: 22px;
-    }
+            text-align: center;
+        }
 
-    .menu-card {
-      overflow: hidden;
 
-      background: rgba(10, 10, 10, 0.9);
+        #quienes-somos {
 
-      border: 1px solid rgba(255, 23, 68, 0.5);
+            background:
+                linear-gradient(rgba(27, 19, 17, .96),
+                    rgba(45, 23, 19, .96));
+        }
 
-      border-radius: 15px;
 
-      transition: 0.35s;
+        #menu {
 
-      box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.5);
-    }
+            background:
+                linear-gradient(rgba(18, 13, 12, .98),
+                    rgba(42, 22, 19, .98));
 
-    .menu-card:hover {
-      transform: translateY(-8px);
+            display: block;
+        }
 
-      border-color: #ff1744;
 
-      box-shadow:
-        0 0 15px rgba(255, 23, 68, 0.7),
-        0 15px 35px rgba(0, 0, 0, 0.7);
-    }
+        #ubicacion {
 
-    .menu-card img {
-      width: 100%;
+            background:
+                linear-gradient(rgba(38, 21, 18, .97),
+                    rgba(20, 14, 13, .97));
+        }
 
-      height: 190px;
 
-      object-fit: cover;
+        #contactenos {
 
-      transition: 0.5s;
-    }
+            background:
+                linear-gradient(rgba(20, 14, 13, .98),
+                    rgba(53, 20, 25, .98));
+        }
 
-    .menu-card:hover img {
-      transform: scale(1.08);
-    }
 
-    .menu-info {
-      padding: 20px;
-    }
+        /* ==================================================
+           INICIO
+        ================================================== */
 
-    .menu-info h3 {
-      font-family: "Bebas Neue", sans-serif;
+        .hero {
 
-      font-size: 1.8rem;
+            max-width: 850px;
 
-      letter-spacing: 2px;
+            margin: auto;
+        }
 
-      margin-bottom: 8px;
-    }
 
-    .menu-info p {
-      color: #aaa;
+        .hero-icon {
 
-      font-size: 0.9rem;
+            font-size: 55px;
 
-      line-height: 1.6;
+            color: var(--dorado);
 
-      margin-bottom: 12px;
-    }
+            margin-bottom: 15px;
+        }
 
-    .price {
-      color: #ff1744;
 
-      font-size: 1.2rem;
+        .hero h1 {
 
-      font-weight: 800;
+            font-family:
+                'Oswald',
+                sans-serif;
 
-      text-shadow:
-        0 0 8px #ff1744;
-    }
+            font-size:
+                clamp(55px, 9vw, 110px);
 
-    /* =========================
-       NOSOTROS
-    ========================== */
+            text-transform:
+                uppercase;
 
-    .about-grid {
-      display: grid;
+            letter-spacing: 5px;
 
-      grid-template-columns: 1fr 1fr;
+            color: white;
 
-      gap: 40px;
+            text-shadow:
+                5px 5px 0 var(--rojo);
+        }
 
-      align-items: center;
-    }
 
-    .about-image {
-      overflow: hidden;
+        .hero h2 {
 
-      border-radius: 15px;
+            font-family:
+                'Playfair Display',
+                serif;
 
-      border: 2px solid #7b1fa2;
+            color:
+                var(--dorado);
 
-      box-shadow:
-        0 0 20px rgba(123, 31, 162, 0.7);
-    }
+            font-size: 22px;
 
-    .about-image img {
-      width: 100%;
+            letter-spacing: 4px;
 
-      height: 430px;
+            margin:
+                15px 0 25px;
+        }
 
-      object-fit: cover;
 
-      display: block;
-    }
+        .hero p {
 
-    .about-text {
-      background: rgba(0, 0, 0, 0.8);
+            max-width: 650px;
 
-      padding: 35px;
+            margin:
+                auto auto 30px;
 
-      border-left: 4px solid #ff1744;
+            line-height: 1.8;
 
-      border-radius: 10px;
-    }
+            color:
+                var(--crema);
+        }
 
-    .about-text h2 {
-      font-family: "Bebas Neue", sans-serif;
 
-      font-size: 4rem;
+        /* ==================================================
+           TITULOS
+        ================================================== */
 
-      letter-spacing: 3px;
+        .section-title {
 
-      text-shadow:
-        0 0 15px #ff1744;
-    }
+            text-align: center;
 
-    .about-text p {
-      color: #ccc;
+            font-family:
+                'Oswald',
+                sans-serif;
 
-      line-height: 1.8;
-    }
+            text-transform:
+                uppercase;
 
-    /* =========================
-       GALERÍA
-    ========================== */
+            font-size: 48px;
 
-    .gallery {
-      display: grid;
+            letter-spacing: 2px;
 
-      grid-template-columns:
-        2fr 1fr 1fr;
+            color: white;
 
-      grid-template-rows:
-        200px 200px;
+            margin-bottom: 10px;
+        }
 
-      gap: 15px;
-    }
 
-    .gallery-item {
-      overflow: hidden;
+        .section-title i {
 
-      border-radius: 12px;
+            color: var(--dorado);
 
-      border: 1px solid rgba(255, 23, 68, 0.6);
-    }
+            margin-right: 8px;
+        }
 
-    .gallery-item:first-child {
-      grid-row: span 2;
-    }
 
-    .gallery-item img {
-      width: 100%;
+        .line {
 
-      height: 100%;
+            width: 90px;
 
-      object-fit: cover;
+            height: 3px;
 
-      transition: 0.5s;
-    }
+            background:
+                var(--dorado);
 
-    .gallery-item:hover img {
-      transform: scale(1.08);
+            margin:
+                0 auto 45px;
+        }
 
-      filter: saturate(1.5);
-    }
 
-    /* =========================
-       EVENTOS
-    ========================== */
+        /* ==================================================
+           QUIENES SOMOS
+        ================================================== */
 
-    .event-box {
-      display: grid;
+        .about-img {
 
-      grid-template-columns: 1fr 1fr;
+            width: 100%;
 
-      align-items: center;
+            height: 400px;
 
-      background:
-        linear-gradient(
-          135deg,
-          rgba(255, 23, 68, 0.15),
-          rgba(123, 31, 162, 0.2)
-        );
+            object-fit: cover;
 
-      border: 1px solid #ff1744;
+            border-radius: 15px;
 
-      border-radius: 18px;
+            border:
+                2px solid var(--dorado);
 
-      overflow: hidden;
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .5);
+        }
 
-      box-shadow:
-        0 0 25px rgba(255, 23, 68, 0.3);
-    }
 
-    .event-image img {
-      width: 100%;
+        .about-box {
 
-      height: 350px;
+            background:
+                rgba(16, 13, 12, .9);
 
-      object-fit: cover;
+            border:
+                1px solid var(--dorado);
 
-      display: block;
-    }
+            border-radius: 18px;
 
-    .event-text {
-      padding: 35px;
-    }
+            padding: 35px;
 
-    .event-text h2 {
-      font-family: "Bebas Neue", sans-serif;
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .45);
+        }
 
-      font-size: 4rem;
 
-      letter-spacing: 3px;
+        .about-box h3 {
 
-      text-shadow:
-        0 0 10px #ff1744;
-    }
+            font-family:
+                'Playfair Display',
+                serif;
 
-    .event-date {
-      display: inline-block;
+            color:
+                var(--dorado);
 
-      background: #ff1744;
+            font-size: 30px;
+        }
 
-      padding: 8px 15px;
 
-      margin-bottom: 15px;
+        .about-box p {
 
-      font-weight: 800;
+            line-height: 1.8;
 
-      letter-spacing: 2px;
-    }
+            color:
+                var(--crema);
+        }
 
-    /* =========================
-       CONTACTO
-    ========================== */
 
-    .contact-box {
-      max-width: 850px;
+        /* ==================================================
+           MENU
+        ================================================== */
 
-      margin: auto;
+        .category-title {
 
-      padding: 50px;
+            font-family:
+                'Oswald',
+                sans-serif;
 
-      text-align: center;
+            text-transform:
+                uppercase;
 
-      background: rgba(0, 0, 0, 0.85);
+            color:
+                var(--dorado);
 
-      border: 2px solid #ff1744;
+            font-size: 34px;
 
-      border-radius: 20px;
+            text-align: center;
 
-      box-shadow:
-        0 0 25px rgba(255, 23, 68, 0.5);
-    }
+            letter-spacing: 2px;
 
-    .contact-icon {
-      font-size: 3rem;
+            margin:
+                45px 0 25px;
+        }
 
-      margin-bottom: 15px;
-    }
 
-    .contact-info {
-      display: grid;
+        .product-card {
 
-      grid-template-columns:
-        repeat(3, 1fr);
+            height: 100%;
 
-      gap: 20px;
+            background:
+                var(--crema);
 
-      margin: 30px 0;
-    }
+            color:
+                var(--cafe);
 
-    .contact-item {
-      padding: 20px;
+            border:
+                2px solid rgba(200, 155, 82, .6);
 
-      border: 1px solid rgba(255, 23, 68, 0.4);
+            border-radius: 15px;
 
-      border-radius: 10px;
+            overflow: hidden;
 
-      background: rgba(255, 255, 255, 0.03);
-    }
+            box-shadow:
+                0 12px 25px rgba(0, 0, 0, .45);
 
-    .contact-item strong {
-      display: block;
+            transition: .3s;
+        }
 
-      color: #ff1744;
 
-      margin-bottom: 8px;
-    }
+        .product-card:hover {
 
-    /* =========================
-       RESPONSIVE
-    ========================== */
+            transform:
+                translateY(-8px);
 
-    @media (max-width: 900px) {
+            box-shadow:
+                0 20px 35px rgba(0, 0, 0, .65);
+        }
 
-      .hero,
-      .about-grid,
-      .event-box {
-        grid-template-columns: 1fr;
-      }
 
-      .hero-image img {
-        height: 300px;
-      }
+        .product-card img {
 
-      .menu-grid {
-        grid-template-columns:
-          repeat(2, 1fr);
-      }
+            width: 100%;
 
-      .gallery {
-        grid-template-columns:
-          1fr 1fr;
+            height: 220px;
 
-        grid-template-rows:
-          180px 180px 180px;
-      }
+            object-fit: cover;
 
-      .gallery-item:first-child {
-        grid-row: span 1;
-      }
-    }
+            display: block;
+        }
 
-    @media (max-width: 600px) {
 
-      .page {
-        align-items: flex-start;
+        .product-body {
 
-        padding:
-          100px 15px 30px;
-      }
+            padding: 20px;
+        }
 
-      .hero-text {
-        padding: 10px;
-      }
 
-      h1 {
-        font-size: 4.5rem;
-      }
+        .product-body h4 {
 
-      .section-title h2 {
-        font-size: 3.5rem;
-      }
+            font-family:
+                'Playfair Display',
+                serif;
 
-      .menu-grid {
-        grid-template-columns: 1fr;
-      }
+            font-size: 23px;
 
-      .contact-info {
-        grid-template-columns: 1fr;
-      }
+            color:
+                var(--cafe);
 
-      .gallery {
-        grid-template-columns: 1fr;
+            margin-bottom: 8px;
+        }
 
-        grid-template-rows:
-          repeat(5, 180px);
-      }
 
-      .event-image img {
-        height: 250px;
-      }
+        .product-body p {
 
-      .about-image img {
-        height: 280px;
-      }
-    }
-  </style>
+            color:
+                #60483c;
+
+            font-size: 14px;
+
+            min-height: 48px;
+        }
+
+
+        .price {
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            color:
+                var(--rojo);
+        }
+
+
+        /* ==================================================
+           UBICACION
+        ================================================== */
+
+        .location-box {
+
+            max-width: 650px;
+
+            margin: auto;
+
+            text-align: center;
+
+            background:
+                rgba(15, 12, 11, .94);
+
+            border:
+                1px solid var(--dorado);
+
+            border-radius: 20px;
+
+            padding: 45px 30px;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .5);
+        }
+
+
+        .location-icon {
+
+            font-size: 55px;
+
+            color:
+                var(--dorado);
+
+            margin-bottom: 15px;
+        }
+
+
+        .location-box h3 {
+
+            font-family:
+                'Playfair Display',
+                serif;
+
+            color: white;
+
+            margin-bottom: 25px;
+        }
+
+
+        .location-box p {
+
+            line-height: 2;
+
+            color:
+                var(--crema);
+        }
+
+
+        .location-box i {
+
+            color:
+                var(--dorado);
+
+            width: 25px;
+        }
+
+
+        /* ==================================================
+           CONTACTO
+        ================================================== */
+
+        .contact-box {
+
+            max-width: 700px;
+
+            margin: auto;
+
+            background:
+                rgba(15, 12, 11, .94);
+
+            border:
+                1px solid var(--dorado);
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .5);
+        }
+
+
+        .contact-item {
+
+            padding: 14px 0;
+
+            border-bottom:
+                1px solid rgba(200, 155, 82, .2);
+        }
+
+
+        .contact-item i {
+
+            color:
+                var(--dorado);
+
+            width: 30px;
+        }
+
+
+        .social {
+
+            text-align: center;
+
+            margin-top: 25px;
+        }
+
+
+        .social a {
+
+            color: white;
+
+            font-size: 28px;
+
+            margin: 10px;
+
+            transition: .3s;
+        }
+
+
+        .social a:hover {
+
+            color:
+                var(--dorado);
+        }
+
+
+
+
+        footer {
+
+            background:
+                #0b0908;
+
+            border-top:
+                1px solid var(--dorado);
+
+            text-align: center;
+
+            padding: 25px;
+
+            color:
+                var(--crema);
+        }
+
+
+        footer i {
+
+            color:
+                var(--dorado);
+        }
+
+
+
+
+        @media(max-width: 768px) {
+
+            .logo svg {
+
+                width: 52px;
+
+                height: 52px;
+            }
+
+
+            .logo-text strong {
+
+                font-size: 19px;
+            }
+
+
+            .logo-text span {
+
+                font-size: 6px;
+
+                letter-spacing: 2px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 55px;
+
+                letter-spacing: 2px;
+            }
+
+
+            .section-title {
+
+                font-size: 36px;
+            }
+
+
+            .about-img {
+
+                height: 280px;
+            }
+
+
+            section {
+
+                padding:
+                    110px 15px 60px;
+            }
+
+        }
+    </style>
+
 </head>
 
-<body>
 
-  <!-- =========================
-       NAVBAR
-  ========================== -->
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100" tabindex="0">
 
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
 
-    <div class="container">
+    <!-- ==================================================
+         NAVBAR
+    ================================================== -->
 
-      <a class="navbar-brand">
-        🎸 ROCK & COFFEE
-      </a>
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
 
-      <button
-        class="navbar-toggler"
-        data-bs-toggle="collapse"
-        data-bs-target="#menu"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
+        <div class="container">
 
-      <div
-        class="collapse navbar-collapse"
-        id="menu"
-      >
 
-        <ul class="navbar-nav ms-auto">
+            <!-- ==================================================
+                 LOGO SVG
+            ================================================== -->
 
-          <li class="nav-item">
-            <a
-              class="nav-link active"
-              data-page="0"
-            >
-              Inicio
+            <a href="#inicio" class="logo navbar-brand">
+
+
+                <!-- LOGO HECHO DIRECTAMENTE EN HTML -->
+
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+
+                    <!-- círculo -->
+
+                    <circle cx="50" cy="50" r="47" fill="#171211" stroke="#c89b52" stroke-width="3" />
+
+
+                    <!-- vinilo -->
+
+                    <circle cx="50" cy="50" r="32" fill="#090807" stroke="#8f202b" stroke-width="2" />
+
+                    <circle cx="50" cy="50" r="7" fill="#c89b52" />
+
+
+                    <!-- guitarra -->
+
+                    <path d="M20 26
+                           C15 21 10 27 15 32
+                           L45 65
+                           C48 69 54 66 52 61
+                           L22 25" fill="#8f202b" />
+
+
+                    <path d="M22 24
+                           L62 68" stroke="#c89b52" stroke-width="3" />
+
+
+                    <!-- taza -->
+
+                    <path d="M30 48
+                           L68 48
+                           L64 70
+                           C63 76 58 80 50 80
+                           C42 80 35 76 34 70
+                           Z" fill="#f3e4c8" />
+
+
+                    <!-- café -->
+
+                    <ellipse cx="49" cy="48" rx="19" ry="5" fill="#3a2119" />
+
+
+                    <!-- asa -->
+
+                    <path d="M66 54
+                           C80 50 80 69 65 66" fill="none" stroke="#f3e4c8" stroke-width="5" />
+
+
+                    <!-- vapor -->
+
+                    <path d="M40 39
+                           C35 34 43 30 39 25" fill="none" stroke="#f3e4c8" stroke-width="2" />
+
+                    <path d="M50 39
+                           C45 34 53 30 49 25" fill="none" stroke="#f3e4c8" stroke-width="2" />
+
+                    <path d="M60 39
+                           C55 34 63 30 59 25" fill="none" stroke="#f3e4c8" stroke-width="2" />
+
+                </svg>
+
+
+                <span class="logo-text">
+
+                    <strong>
+                        CAFÉ DEL ROCK
+                    </strong>
+
+                    <span>
+                        CAFÉ • MÚSICA • ROCK
+                    </span>
+
+                </span>
+
             </a>
-          </li>
-
-          <li class="nav-item">
-            <a
-              class="nav-link"
-              data-page="1"
-            >
-              Nosotros
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a
-              class="nav-link"
-              data-page="2"
-            >
-              Menú
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a
-              class="nav-link"
-              data-page="3"
-            >
-              Galería
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a
-              class="nav-link"
-              data-page="4"
-            >
-              Eventos
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a
-              class="nav-link"
-              data-page="5"
-            >
-              Contacto
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </div>
-
-  </nav>
 
 
-  <main>
+            <!-- BOTÓN MÓVIL -->
 
-    <!-- =========================
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavbar">
+
+                <span class="navbar-toggler-icon">
+                </span>
+
+            </button>
+
+
+            <!-- LINKS -->
+
+            <div class="collapse navbar-collapse" id="menuNavbar">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+
+                    <li class="nav-item">
+
+                        <a class="nav-link active" href="#inicio">
+
+                            Inicio
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#quienes-somos">
+
+                            Quiénes somos
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#menu">
+
+                            Menú
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#ubicacion">
+
+                            Ubicación
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#contactenos">
+
+                            Contáctenos
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item ms-lg-2">
+
+                        <a href="#contactenos" class="btn btn-rock">
+
+                            <i class="fa-solid fa-calendar-check">
+                            </i>
+
+                            Reservar
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ==================================================
          INICIO
-    ========================== -->
+    ================================================== -->
 
-    <section class="page active">
+    <section id="inicio">
 
-      <div class="content">
+        <div class="container-rock">
 
-        <div class="hero">
+            <div class="hero">
 
-          <div class="hero-text">
 
-            <div class="small-title">
-              Café · Música · Actitud
+                <div class="hero-icon">
+
+
+
+                </div>
+
+
+                <h1>
+                    Café del Rock
+                </h1>
+
+
+                <h2>
+                    CAFÉ • POSTRES • ROCK • MÚSICA
+                </h2>
+
+
+                <p>
+
+                    Un lugar donde el aroma del café
+                    se mezcla con la energía del rock.
+
+                    Disfruta cafés artesanales,
+                    postres caseros y un ambiente
+                    inspirado en la época dorada
+                    del rock.
+
+                </p>
+
+
+                <a href="#menu" class="btn btn-rock">
+
+                    <i class="fa-solid fa-mug-hot">
+                    </i>
+
+                    VER MENÚ
+
+                </a>
+
             </div>
-
-            <h1>
-              ROCK<br />
-              & COFFEE
-            </h1>
-
-            <p>
-              El lugar donde el aroma del café
-              se mezcla con la energía del rock
-              de los inolvidables años 80.
-            </p>
-
-            <button
-              class="btn rock-btn mt-3"
-              onclick="show(2)"
-            >
-              ☕ VER MENÚ
-            </button>
-
-          </div>
-
-
-          <div class="hero-image">
-
-            <img
-              src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85"
-              alt="Cafetería"
-            />
-
-            <div class="image-label">
-              EST. 1985
-            </div>
-
-          </div>
 
         </div>
-
-      </div>
 
     </section>
 
 
-    <!-- =========================
-         NOSOTROS
-    ========================== -->
 
-    <section class="page">
+    <!-- ==================================================
+         QUIENES SOMOS
+    ================================================== -->
 
-      <div class="content">
+    <section id="quienes-somos">
 
-        <div class="section-title">
-
-          <p class="small-title">
-            Nuestra historia
-          </p>
-
-          <h2>
-            MÁS QUE CAFÉ
-          </h2>
-
-        </div>
+        <div class="container-rock">
 
 
-        <div class="about-grid">
+            <h2 class="section-title">
 
-          <div class="about-image">
+                <i class="fa-solid fa-users">
+                </i>
 
-            <img
-              src="https://images.unsplash.com/photo-1461988091159-192b6df7054f?auto=format&fit=crop&w=1000&q=85"
-              alt="Café y ambiente"
-            />
+                Quiénes somos
 
-          </div>
-
-
-          <div class="about-text">
-
-            <h2>
-              NACIMOS PARA ROCKEAR
             </h2>
 
-            <p>
-              Rock & Coffee es una cafetería
-              inspirada en la cultura rock de
-              los años 80.
-            </p>
 
-            <p>
-              Queremos que cada visita sea
-              una experiencia: café recién
-              preparado, buena comida, discos
-              de vinilo y la mejor música.
-            </p>
+            <div class="line"></div>
 
-            <p>
-              🎸 Guitarras · 💿 Vinilos ·
-              ☕ Café · 🔥 Actitud
-            </p>
 
-          </div>
+            <div class="row g-4 align-items-center">
+
+
+                <div class="col-lg-6">
+
+                    <img class="about-img"
+                        src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80"
+                        alt="Interior de cafetería vintage">
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="about-box">
+
+                        <h3>
+                            Nuestra historia
+                        </h3>
+
+
+                        <p>
+
+                            Café del Rock es una cafetería
+                            inspirada en la música y la
+                            estética .
+
+                        </p>
+
+
+                        <p>
+
+                            Creamos un espacio para disfrutar
+                            un buen café mientras escuchas
+                            clásicos del rock y compartes
+                            momentos especiales.
+
+                        </p>
+
+
+                        <p>
+
+                            Nuestra especialidad son los
+                            cafés artesanales y nuestros
+                            postres preparados con cariño.
+
+                        </p>
+
+
+                        <a href="#menu" class="btn btn-rock">
+
+                            Conoce nuestro menú
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
-
-      </div>
 
     </section>
 
 
-    <!-- =========================
-         MENU
-    ========================== -->
 
-    <section class="page">
+    <!-- ==================================================
+         MENÚ
+    ================================================== -->
 
-      <div class="content">
+    <section id="menu">
 
-        <div class="section-title">
+        <div class="container-rock">
 
-          <p class="small-title">
-            Para rockear con energía
-          </p>
 
-          <h2>
-            NUESTRO MENÚ
-          </h2>
+            <h2 class="section-title">
 
-        </div>
+                <i class="fa-solid fa-mug-hot">
+                </i>
 
+                Nuestro menú
 
-        <div class="menu-grid">
-
-          <div class="menu-card">
-
-            <img
-              src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85"
-              alt="Espresso"
-            />
-
-            <div class="menu-info">
-
-              <h3>
-                ESPRESSO
-              </h3>
-
-              <p>
-                Café intenso y aromático.
-                Pequeño pero poderoso.
-              </p>
-
-              <span class="price">
-                $2.00
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="menu-card">
-
-            <img
-              src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=85"
-              alt="Cappuccino"
-            />
-
-            <div class="menu-info">
-
-              <h3>
-                CAPPUCCINO
-              </h3>
-
-              <p>
-                Espresso, leche cremosa
-                y espuma.
-              </p>
-
-              <span class="price">
-                $3.00
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="menu-card">
-
-            <img
-              src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=85"
-              alt="Cheesecake"
-            />
-
-            <div class="menu-info">
-
-              <h3>
-                CHEESECAKE
-              </h3>
-
-              <p>
-                Cremoso, dulce y perfecto
-                con café.
-              </p>
-
-              <span class="price">
-                $3.50
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="menu-card">
-
-            <img
-              src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=85"
-              alt="Sandwich"
-            />
-
-            <div class="menu-info">
-
-              <h3>
-                ROCK SANDWICH
-              </h3>
-
-              <p>
-                El clásico de la casa
-                para matar el hambre.
-              </p>
-
-              <span class="price">
-                $4.50
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="menu-card">
-
-            <img
-              src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85"
-              alt="Frappé"
-            />
-
-            <div class="menu-info">
-
-              <h3>
-                FRAPPÉ 80s
-              </h3>
-
-              <p>
-                Cremoso, frío y lleno
-                de sabor.
-              </p>
-
-              <span class="price">
-                $3.75
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div class="menu-card">
-
-            <img
-              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85"
-              alt="Café especial"
-            />
-
-            <div class="menu-info">
-
-              <h3>
-                ROCK SPECIAL
-              </h3>
-
-              <p>
-                Café especial de la casa
-                para verdaderos rockeros.
-              </p>
-
-              <span class="price">
-                $5.50
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         GALERÍA
-    ========================== -->
-
-    <section class="page">
-
-      <div class="content">
-
-        <div class="section-title">
-
-          <p class="small-title">
-            Vive la experiencia
-          </p>
-
-          <h2>
-            GALERÍA
-          </h2>
-
-        </div>
-
-
-        <div class="gallery">
-
-          <div class="gallery-item">
-
-            <img
-              src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85"
-              alt="Cafetería"
-            />
-
-          </div>
-
-
-          <div class="gallery-item">
-
-            <img
-              src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85"
-              alt="Café"
-            />
-
-          </div>
-
-
-          <div class="gallery-item">
-
-            <img
-              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85"
-              alt="Cafetería"
-            />
-
-          </div>
-
-
-          <div class="gallery-item">
-
-            <img
-              src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=85"
-              alt="Música en vivo"
-            />
-
-          </div>
-
-
-          <div class="gallery-item">
-
-            <img
-              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=85"
-              alt="Concierto"
-            />
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         EVENTOS
-    ========================== -->
-
-    <section class="page">
-
-      <div class="content">
-
-        <div class="section-title">
-
-          <p class="small-title">
-            Próximamente
-          </p>
-
-          <h2>
-            NOCHE DE ROCK
-          </h2>
-
-        </div>
-
-
-        <div class="event-box">
-
-          <div class="event-image">
-
-            <img
-              src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=85"
-              alt="Música en vivo"
-            />
-
-          </div>
-
-
-          <div class="event-text">
-
-            <span class="event-date">
-              SÁBADO · 8:00 PM
-            </span>
-
-            <h2>
-              ROCK<br />
-              EN VIVO
             </h2>
 
-            <p>
-              Una noche llena de café,
-              luces, guitarras y clásicos
-              del rock.
-            </p>
 
-            <p>
-              🎸 Música en vivo<br />
-              ☕ Café especial<br />
-              💿 Vinilos<br />
-              🔥 Ambiente 80s
-            </p>
+            <div class="line"></div>
 
-            <button
-              class="btn rock-btn"
-            >
-              RESERVAR MESA
-            </button>
 
-          </div>
+
+
+            <h3 class="category-title">
+
+                <i class="fa-solid fa-mug-hot">
+                </i>
+
+                Cafés
+
+            </h3>
+
+
+            <div class="row g-4">
+
+
+                <!-- 1 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"
+                            alt="Café americano">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Café Americano
+                            </h4>
+
+                            <p>
+                                Café intenso y aromático,
+                                preparado al momento.
+                            </p>
+
+                            <span class="price">
+                                $2.50
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 2 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80"
+                            alt="Cappuccino">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Cappuccino Rock
+                            </h4>
+
+                            <p>
+                                Espresso con leche
+                                cremosa y espuma.
+                            </p>
+
+                            <span class="price">
+                                $3.25
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 3 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=800&q=80"
+                            alt="Latte">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Latte Vintage
+                            </h4>
+
+                            <p>
+                                Espresso suave con
+                                leche vaporizada.
+                            </p>
+
+                            <span class="price">
+                                $3.50
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 4 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
+                            alt="Espresso">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Espresso Clásico
+                            </h4>
+
+                            <p>
+                                Pequeño, fuerte y
+                                lleno de sabor.
+                            </p>
+
+                            <span class="price">
+                                $2.00
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 5 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1579493934830-eab4c3f4e07d?auto=format&fit=crop&w=800&q=80"
+                            alt="Mocha">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Mocha Rock
+                            </h4>
+
+                            <p>
+                                Café con chocolate
+                                y leche cremosa.
+                            </p>
+
+                            <span class="price">
+                                $3.75
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 6 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80"
+                            alt="Café con caramelo">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Caramel Guitar
+                            </h4>
+
+                            <p>
+                                Café con leche
+                                y caramelo.
+                            </p>
+
+                            <span class="price">
+                                $3.75
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 BEBIDAS FRÍAS
+            ================================================== -->
+
+            <h3 class="category-title">
+
+                <i class="fa-solid fa-glass-water">
+                </i>
+
+                Bebidas frías
+
+            </h3>
+
+
+            <div class="row g-4">
+
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80"
+                            alt="Frappe de café">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Frappe Rock
+                            </h4>
+
+                            <p>
+                                Café frío con hielo
+                                y crema.
+                            </p>
+
+                            <span class="price">
+                                $4.00
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80"
+                            alt="Cold Brew">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Cold Brew
+                            </h4>
+
+                            <p>
+                                Café frío de sabor
+                                intenso y suave.
+                            </p>
+
+                            <span class="price">
+                                $3.75
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=80"
+                            alt="Iced Coffee">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Iced Coffee
+                            </h4>
+
+                            <p>
+                                Café con hielo
+                                y leche fría.
+                            </p>
+
+                            <span class="price">
+                                $3.25
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 POSTRES
+            ================================================== -->
+
+            <h3 class="category-title">
+
+                <i class="fa-solid fa-cake-candles">
+                </i>
+
+                Postres
+
+            </h3>
+
+
+            <div class="row g-4">
+
+
+                <!-- 1 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+                            alt="Cheesecake">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Cheesecake Vintage
+                            </h4>
+
+                            <p>
+                                Cheesecake cremoso
+                                con frutos rojos.
+                            </p>
+
+                            <span class="price">
+                                $3.50
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 2 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+                            alt="Brownie de chocolate">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Brownie Rock
+                            </h4>
+
+                            <p>
+                                Brownie de chocolate
+                                preparado en casa.
+                            </p>
+
+                            <span class="price">
+                                $3.00
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 3 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+                            alt="Pastel de chocolate">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Pastel Rock
+                            </h4>
+
+                            <p>
+                                Pastel de chocolate
+                                con crema.
+                            </p>
+
+                            <span class="price">
+                                $3.75
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 4 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80"
+                            alt="Tarta">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Tarta
+                            </h4>
+
+                            <p>
+                                Tarta dulce con
+                                crema y frutas.
+                            </p>
+
+                            <span class="price">
+                                $3.50
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 5 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+                            alt="Roll de canela">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Roll de Canela
+                            </h4>
+
+                            <p>
+                                Roll suave con
+                                canela y glaseado.
+                            </p>
+
+                            <span class="price">
+                                $2.75
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 6 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="product-card">
+
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+                            alt="Tiramisú">
+
+
+                        <div class="product-body">
+
+                            <h4>
+                                Tiramisú Clásico
+                            </h4>
+
+                            <p>
+                                Postre suave de
+                                café y crema.
+                            </p>
+
+                            <span class="price">
+                                $4.00
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
-
-      </div>
 
     </section>
 
 
-    <!-- =========================
+
+    <!-- ==================================================
+         UBICACIÓN
+    ================================================== -->
+
+    <section id="ubicacion">
+
+        <div class="container-rock">
+
+
+            <h2 class="section-title">
+
+                <i class="fa-solid fa-location-dot">
+                </i>
+
+                Ubicación
+
+            </h2>
+
+
+            <div class="line"></div>
+
+
+            <div class="location-box">
+
+
+                <div class="location-icon">
+
+                    <i class="fa-solid fa-map-location-dot">
+                    </i>
+
+                </div>
+
+
+                <h3>
+                    Encuéntranos
+                </h3>
+
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot">
+                    </i>
+
+                    San Salvador, El Salvador
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-clock">
+                    </i>
+
+                    Lunes a Domingo
+                    <br>
+                    8:00 AM - 10:00 PM
+
+                </p>
+
+
+                <a href="https://www.google.com/maps/search/?api=1&query=San+Salvador+El+Salvador" target="_blank"
+                    class="btn btn-rock">
+
+                    <i class="fa-solid fa-map">
+                    </i>
+
+                    Ver en Google Maps
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
          CONTACTO
-    ========================== -->
+    ================================================== -->
 
-    <section class="page">
+    <section id="contactenos">
 
-      <div class="content">
-
-        <div class="contact-box">
-
-          <div class="contact-icon">
-            🎸
-          </div>
-
-          <div class="small-title">
-            Ven a rockear con nosotros
-          </div>
-
-          <h1>
-            CONTACTO
-          </h1>
+        <div class="container-rock">
 
 
-          <div class="contact-info">
+            <h2 class="section-title">
 
-            <div class="contact-item">
+                <i class="fa-solid fa-envelope">
+                </i>
 
-              <strong>
-                📍 UBICACIÓN
-              </strong>
+                Contáctenos
 
-              San Salvador
+            </h2>
+
+
+            <div class="line"></div>
+
+
+            <div class="contact-box">
+
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-phone">
+                    </i>
+
+                    <strong>
+                        Teléfono:
+                    </strong>
+
+                    +503 7615-7193
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-envelope">
+                    </i>
+
+                    <strong>
+                        Correo:
+                    </strong>
+
+                    contacto@cafedelrock.com
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-location-dot">
+                    </i>
+
+                    <strong>
+                        Dirección:
+                    </strong>
+
+                    San Salvador, El Salvador
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-clock">
+                    </i>
+
+                    <strong>
+                        Horario:
+                    </strong>
+
+                    8:00 AM - 10:00 PM
+
+                </div>
+
+
+                <div class="social">
+
+                    <a href="#" aria-label="Facebook">
+
+                        <i class="fa-brands fa-facebook">
+                        </i>
+
+                    </a>
+
+
+                    <a href="#" aria-label="Instagram">
+
+                        <i class="fa-brands fa-instagram">
+                        </i>
+
+                    </a>
+
+
+                    <a href="#" aria-label="TikTok">
+
+                        <i class="fa-brands fa-tiktok">
+                        </i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="text-center mt-4">
+
+                    <a href="mailto:contacto@cafedelrock.com" class="btn btn-rock">
+
+                        <i class="fa-solid fa-paper-plane">
+                        </i>
+
+                        Escríbenos
+
+                    </a>
+
+                </div>
 
             </div>
-
-
-            <div class="contact-item">
-
-              <strong>
-                📞 TELÉFONO
-              </strong>
-
-              +503 0000-0000
-
-            </div>
-
-
-            <div class="contact-item">
-
-              <strong>
-                ✉️ EMAIL
-              </strong>
-
-              rockandcoffee@gmail.com
-
-            </div>
-
-          </div>
-
-
-          <p>
-            ¿Quieres reservar una mesa,
-            celebrar un evento o simplemente
-            escuchar buen rock?
-          </p>
-
-
-          <button class="btn rock-btn">
-            ESCRÍBENOS
-          </button>
 
         </div>
 
-      </div>
-
     </section>
 
-  </main>
 
 
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
-  </script>
+    <!-- ==================================================
+         FOOTER
+    ================================================== -->
 
+    <footer>
 
-  <script>
+        <i class="fa-solid fa-guitar">
+        </i>
 
-    const pages =
-      [...document.querySelectorAll(".page")];
+        Café del Rock
 
-    const links =
-      [...document.querySelectorAll(".nav-link")];
+        &nbsp; • &nbsp;
 
-    let current = 0;
+        Café, postres y rock
 
-    let busy = false;
+        &nbsp;
 
-    let touchStart = 0;
+        <i class="fa-solid fa-mug-hot">
+        </i>
 
+        <br>
 
-    function show(index) {
+        © 2026 Café del Rock
 
-      if (
-        index < 0 ||
-        index >= pages.length
-      ) {
-        return;
-      }
+    </footer>
 
-      if (index === current) {
-        return;
-      }
 
-      if (busy) {
-        return;
-      }
 
-      busy = true;
+    <!-- ==================================================
+         BOOTSTRAP JS
+    ================================================== -->
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
 
-      pages[current]
-        .classList
-        .remove("active");
 
-      links[current]
-        .classList
-        .remove("active");
+    <!-- ==================================================
+         SCROLLSPY
+    ================================================== -->
 
+    <script>
 
-      current = index;
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
 
+                /* Inicializar ScrollSpy */
 
-      pages[current]
-        .classList
-        .add("active");
+                new bootstrap.ScrollSpy(
+                    document.body,
+                    {
+                        target: "#navbar",
+                        offset: 100
+                    }
+                );
 
-      links[current]
-        .classList
-        .add("active");
 
+                /* Cerrar menú al hacer clic
+                   desde celular */
 
-      const menu =
-        document.getElementById("menu");
+                const links =
+                    document.querySelectorAll(
+                        "#menuNavbar .nav-link"
+                    );
 
 
-      if (
-        menu.classList.contains("show")
-      ) {
+                links.forEach(
+                    function (link) {
 
-        const collapse =
-          bootstrap.Collapse
-            .getInstance(menu);
+                        link.addEventListener(
+                            "click",
+                            function () {
 
-        if (collapse) {
-          collapse.hide();
-        }
+                                const navbar =
+                                    document.getElementById(
+                                        "menuNavbar"
+                                    );
 
-      }
 
+                                const collapse =
+                                    bootstrap.Collapse
+                                        .getInstance(navbar);
 
-      setTimeout(() => {
 
-        busy = false;
+                                if (collapse) {
 
-      }, 700);
+                                    collapse.hide();
 
-    }
+                                }
 
+                            }
+                        );
 
-    function next() {
+                    }
+                );
 
-      if (
-        current <
-        pages.length - 1
-      ) {
+            }
+        );
 
-        show(current + 1);
-
-      }
-
-    }
-
-
-    function prev() {
-
-      if (current > 0) {
-
-        show(current - 1);
-
-      }
-
-    }
-
-
-    /* RUEDA */
-
-    window.addEventListener(
-      "wheel",
-      (e) => {
-
-        if (busy) {
-          return;
-        }
-
-        if (e.deltaY > 40) {
-          next();
-        }
-
-        if (e.deltaY < -40) {
-          prev();
-        }
-
-      },
-      {
-        passive: true
-      }
-    );
-
-
-    /* TECLADO */
-
-    window.addEventListener(
-      "keydown",
-      (e) => {
-
-        if (e.key === "ArrowDown") {
-          next();
-        }
-
-        if (e.key === "ArrowUp") {
-          prev();
-        }
-
-      }
-    );
-
-
-    /* TOUCH */
-
-    window.addEventListener(
-      "touchstart",
-      (e) => {
-
-        touchStart =
-          e.touches[0].clientY;
-
-      }
-    );
-
-
-    window.addEventListener(
-      "touchend",
-      (e) => {
-
-        const end =
-          e.changedTouches[0].clientY;
-
-        const diff =
-          touchStart - end;
-
-
-        if (
-          Math.abs(diff) < 50
-        ) {
-          return;
-        }
-
-
-        if (diff > 0) {
-
-          next();
-
-        } else {
-
-          prev();
-
-        }
-
-      }
-    );
-
-
-    /* LINKS */
-
-    links.forEach(
-      (link, i) => {
-
-        link.onclick = () => {
-          show(i);
-        };
-
-      }
-    );
-
-  </script>
+    </script>
 
 </body>
+
 </html>
